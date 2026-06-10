@@ -21,3 +21,6 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # DIP : le code dépend de l'abstraction, lié ici à l'implémentation HTTP
+    App\Service\Mailer\MailerClientInterface: '@App\Service\Mailer\MailerApiHttpClient'
