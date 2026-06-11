@@ -10,6 +10,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class SecurityController extends AbstractController
@@ -60,5 +62,16 @@ class SecurityController extends AbstractController
     public function login(): JsonResponse
     {
         throw new \LogicException('Cette route est gérée par le firewall json_login de LexikJWTAuthenticationBundle.');
+    }
+
+    #[Route('/api/me', name: 'app_me', methods: ['GET'])]
+    #[IsGranted('ROLE_USER')]
+    public function me(#[CurrentUser] User $user): JsonResponse
+    {
+        return $this->json([
+            'id' => $user->getId(),
+            'email' => $user->getEmail(),
+            'username' => $user->getUsername(),
+        ]);
     }
 }
