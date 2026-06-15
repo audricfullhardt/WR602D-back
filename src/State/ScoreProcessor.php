@@ -17,6 +17,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  */
 class ScoreProcessor implements ProcessorInterface
 {
+    /**
+     * @param ProcessorInterface<Score, Score> $persistProcessor
+     */
     public function __construct(
         #[Autowire(service: 'api_platform.doctrine.orm.state.persist_processor')]
         private ProcessorInterface $persistProcessor,

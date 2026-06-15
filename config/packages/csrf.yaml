@@ -6,6 +6,7 @@ framework:
 
     csrf_protection:
         stateless_token_ids:
+            # 'authenticate' / 'logout' restent en CSRF basé session : le form_login
+            # Twig du backoffice n'embarque pas le JS CSRF stateless (placeholder
+            # double-submit), il fonctionne donc sans JavaScript.
             - submit
-            - authenticate
-            - logout

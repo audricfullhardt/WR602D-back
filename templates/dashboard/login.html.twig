@@ -1,0 +1,28 @@
+{% extends 'dashboard/base.html.twig' %}
+
+{% block title %}Connexion — Backoffice{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <h1 class="h4 mb-4">Connexion administrateur</h1>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_dashboard_login') }}" class="card card-body shadow-sm">
+                <div class="mb-3">
+                    <label for="inputEmail" class="form-label">E-mail</label>
+                    <input type="email" id="inputEmail" name="_username" value="{{ last_username }}" class="form-control" required autofocus>
+                </div>
+                <div class="mb-3">
+                    <label for="inputPassword" class="form-label">Mot de passe</label>
+                    <input type="password" id="inputPassword" name="_password" class="form-control" required>
+                </div>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button type="submit" class="btn btn-dark">Se connecter</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

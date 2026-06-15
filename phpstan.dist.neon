@@ -1,0 +1,9 @@
+parameters:
+    level: 6
+    paths:
+        - src
+    doctrine:
+        # Les entités (générées par MakerBundle) gardent des propriétés nullables
+        # alors que les colonnes sont NOT NULL : l'objet est construit vide puis
+        # hydraté par étapes. Ce pattern est volontaire et accepté par Doctrine.
+        allowNullablePropertyForRequiredField: true

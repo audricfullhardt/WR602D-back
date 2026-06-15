@@ -23,6 +23,20 @@ security:
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
 
+        dashboard:
+            pattern: ^/dashboard
+            lazy: true
+            provider: app_user_provider
+            entry_point: form_login
+            form_login:
+                login_path: app_dashboard_login
+                check_path: app_dashboard_login
+                enable_csrf: true
+                default_target_path: app_dashboard_index
+            logout:
+                path: app_dashboard_logout
+                target: app_dashboard_login
+
         main:
             lazy: true
             stateless: true
@@ -33,6 +47,7 @@ security:
         - { path: ^/register, roles: PUBLIC_ACCESS }
         - { path: ^/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/docs, roles: PUBLIC_ACCESS }
+        - { path: ^/dashboard/login, roles: PUBLIC_ACCESS }
         - { path: ^/dashboard, roles: ROLE_ADMIN }
 
 when@test:
