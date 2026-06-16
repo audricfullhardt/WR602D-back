@@ -68,7 +68,6 @@ jobs:
           script: |
             cd /var/www/minigolf/back
             git pull origin main
-            composer install --no-dev --optimize-autoloader --no-interaction
-            APP_ENV=prod php bin/console cache:clear
-            APP_ENV=prod php bin/console doctrine:migrations:migrate --no-interaction
-            docker compose restart back
+            cd /var/www/minigolf
+            docker compose build back
+            docker compose up -d back
