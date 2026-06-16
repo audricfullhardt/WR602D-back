@@ -38,6 +38,7 @@ jobs:
           echo "APP_ENV=test" > .env
           echo "APP_SECRET=ci-secret" >> .env
           echo "DATABASE_URL=sqlite:///%kernel.project_dir%/var/test.db" >> .env
+          echo "DEFAULT_URI=http://localhost" >> .env
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
