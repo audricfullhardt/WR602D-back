@@ -70,4 +70,4 @@ jobs:
             git pull origin main
             cd /var/www/minigolf
             docker compose build back
-            docker compose up -d back
+            docker compose up -d --no-deps back
