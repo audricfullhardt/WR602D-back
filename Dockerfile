@@ -1,17 +1,20 @@
 # syntax=docker/dockerfile:1
 FROM php:8.4-fpm-alpine AS base
 
+# install-php-extensions télécharge des binaires d'extensions PRÉ-COMPILÉS
+# (intl, pdo_mysql, zip, opcache) au lieu de les compiler depuis les sources :
+# build bien plus rapide et reproductible, plus de recompilation à chaque déploiement.
+COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
+
 # --- Dépendances système + extensions PHP ---
+# install-php-extensions installe automatiquement les libs système requises
+# (ICU, libzip, ...), on ne garde donc en apk que les binaires de service.
 RUN apk add --no-cache \
         nginx \
         supervisor \
         bash \
-        icu-dev \
-        oniguruma-dev \
-        libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" \
+    && install-php-extensions \
         intl \
-        pdo \
         pdo_mysql \
         zip \
         opcache
