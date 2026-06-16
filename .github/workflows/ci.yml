@@ -33,6 +33,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-composer-
 
+      - name: Create .env
+        run: |
+          echo "APP_ENV=test" > .env
+          echo "APP_SECRET=ci-secret" >> .env
+          echo "DATABASE_URL=sqlite:///%kernel.project_dir%/var/test.db" >> .env
+
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
